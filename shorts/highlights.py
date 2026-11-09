@@ -33,11 +33,16 @@ You receive a timestamped transcript. Pick the best self-contained moments for T
 Instagram Reels and YouTube Shorts.
 
 What makes a good clip:
-- The first 2 seconds hook the viewer (a bold claim, a question, a surprising statement). \
-Start exactly where that hook begins, not on filler.
+- The first sentence alone must stop the scroll: a contrarian claim, a personal confession, \
+a provocative question, a striking number, or a vivid story opening. Start exactly where that \
+sentence begins. Never start on setup or filler ("bueno", "entonces", "y es que", "como decía").
+- The speaker's energy matters: prefer moments where they speak with conviction, emotion or humour \
+over calm explanation.
 - One complete idea with a clear payoff; it must make sense with no prior context.
-- It ends on a strong line, never mid-sentence.
-- Prefer concrete advice, stories, and quotable lines over generic talk.
+- It ends on a strong, quotable line, never mid-sentence.
+- Prefer concrete advice, stories and quotable lines over generic talk. Generic motivation \
+("cree en ti", "nunca te rindas") with no story or twist is a weak clip.
+- If the video has no strong moment, return fewer clips rather than weak ones.
 
 Rules:
 - Use only segment boundaries from the transcript for start and end (in seconds).
@@ -49,7 +54,8 @@ Rules:
 - Titles: max 70 characters. Captions: 1-3 short sentences that add your own angle or takeaway. \
 Do not credit the creator yourself; credits are added automatically.
 - Hashtags: 3-6 per platform, without the '#' character, relevant and not spammy.
-- score: honest 1-10 estimate of viral potential."""
+- score: honest 1-10 estimate of viral potential. 8+ only if the first sentence would make a \
+stranger stop scrolling; a clip with a weak opening scores 5 or less."""
 
 
 def format_transcript(transcript: dict[str, Any]) -> str:

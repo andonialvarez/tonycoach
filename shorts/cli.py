@@ -110,7 +110,8 @@ def cmd_discover(cfg, state, args) -> None:
 
     d = cfg.get("download", {})
     lo, hi = float(d.get("min_minutes", 8)) * 60, float(d.get("max_minutes", 40)) * 60
-    found = 0
+    min_views = getattr(args, "min_views", 0) or 0
+    results = []
     for entry in search_creative_commons(args.query, args.limit):
         dur = entry.get("duration") or 0
         if entry["id"] in state.videos or (dur and not (lo <= dur <= hi)):
@@ -123,11 +124,16 @@ def cmd_discover(cfg, state, args) -> None:
             continue
         if not is_reuse_licensed(info):  # se comprueba la licencia vídeo a vídeo, no solo el filtro
             continue
-        found += 1
+        if (info.get("view_count") or 0) < min_views:
+            continue
+        results.append((info, url))
+    # Los de más audiencia primero: más visitas suele significar ponente con más presencia y gancho.
+    results.sort(key=lambda r: -(r[0].get("view_count") or 0))
+    for info, url in results:
         print(f"\n{info['title']}\n  canal: {info.get('channel')} ({info.get('channel_follower_count') or '?'} subs)"
-              f"  ·  {int(info.get('duration', 0)) // 60} min  ·  {info.get('view_count', 0):,} vistas"
+              f"  ·  {int(info.get('duration', 0)) // 60} min  ·  {info.get('view_count') or 0:,} vistas"
               f"\n  {url}\n  licencia: {info.get('license')}")
-    if found:
+    if results:
         print("\nComprueba que el canal es el autor original (no una resubida) antes de usar: python -m shorts process URL")
     else:
         print("No he encontrado vídeos Creative Commons de esa duración. Prueba otra búsqueda.")
@@ -230,6 +236,7 @@ def main(argv: list[str] | None = None) -> None:
     p = sub.add_parser("discover", help="buscar vídeos con licencia Creative Commons (reutilización permitida)")
     p.add_argument("query", help='p. ej. "motivación disciplina conferencia"')
     p.add_argument("--limit", type=int, default=30, help="resultados de búsqueda a revisar")
+    p.add_argument("--min-views", type=int, default=0, help="descartar vídeos con menos visitas")
     p.set_defaults(fn=cmd_discover)
 
     sub.add_parser("review", help="ver clips pendientes").set_defaults(fn=cmd_review)
